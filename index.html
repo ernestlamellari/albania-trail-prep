@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Albania Mountain & Trail Prep Assistant</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 880px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+      color: #1f2937;
+      background: #f8fafc;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 0.75rem;
+      margin-bottom: 0.25rem;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      box-sizing: border-box;
+      background-color: #ffffff;
+    }
+    button {
+      margin-top: 1rem;
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1e40af;
+    }
+    .notice {
+      font-size: 0.9rem;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      padding: 0.75rem;
+      border-radius: 8px;
+    }
+    .meta {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-bottom: 0.75rem;
+    }
+    .hidden {
+      display: none;
+    }
+    pre {
+      white-space: pre-wrap;
+      background: #f1f5f9;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <h1>Albania Mountain & Trail Prep Assistant</h1>
+  <p class="notice">
+    <strong>AI Planning Aid:</strong> Select any major tourist mountain, peak, pass, or canyon in Albania to generate a route-specific preparation checklist. It does <strong>not</strong> provide medical, emergency/rescue, legal, or financial advice. In an emergency in Albania, contact <strong>112</strong> (or local emergency services: ambulance <strong>127</strong> / police <strong>129</strong>).
+  </p>
+
+  <div class="card">
+    <label for="trailSelect">Select Mountain, Peak, Pass, or Canyon in Albania</label>
+    <select id="trailSelect">
+      <optgroup label="Northern Albania — Albanian Alps (Accursed Mountains)">
+        <option value="jezerca">Maja Jezercë &amp; Jezerca Lakes (2,694 m — Theth / Valbona)</option>
+        <option value="maja-rosit">Maja Rosit (2,524 m — Valbona Border Ridge)</option>
+        <option value="kollata">Maja e Kollatës &amp; Zla Kolata (2,534 m — Valbona)</option>
+        <option value="arapi">Maja e Arapit / Harapit (2,217 m — Theth)</option>
+        <option value="theth-valbona" selected>Theth–Valbona Pass (1,759 m — Classic Alps Crossing)</option>
+        <option value="peja-pass">Qafa e Pejës / Peja Pass (1,710 m — Theth)</option>
+        <option value="vajushes">Maja e Vajushës / Taljanka (2,056 m — Lëpushë / Kelmend)</option>
+        <option value="blue-eye-theth">Blue Eye of Theth &amp; Grunas Waterfall (Theth Valley)</option>
+        <option value="shala-river">Shala River &amp; Koman Highlands (Tropojë / Dukagjin)</option>
+      </optgroup>
+
+      <optgroup label="Central &amp; Eastern Albania">
+        <option value="korab">Mount Korab (2,764 m — Highest Peak in Albania, Dibër)</option>
+        <option value="grama-lake">Gramë Lake &amp; Korab Plateau (1,750+ m — Dibër)</option>
+        <option value="gjallica">Mount Gjallica (2,489 m — Kukës)</option>
+        <option value="shebenik">Shebenik–Jabllanicë (Maja e Shebenikut — 2,265 m, Librazhd)</option>
+        <option value="dajti">Dajti / Maja e Tujanit (1,563–1,613 m — Tirana)</option>
+        <option value="bovilla">Gamti Mountain &amp; Bovilla Lake Overlook (Tirana / Krujë)</option>
+      </optgroup>
+
+      <optgroup label="Southern Albania — Tomorr, Riviera &amp; Vjosa">
+        <option value="nemercka">Mount Nëmërçka (2,485 m — Përmet / Vjosa Valley)</option>
+        <option value="tomorr">Mount Tomorr (2,416 m — Berat / Skrapar)</option>
+        <option value="llogara-cika">Llogara Pass &amp; Mount Çika (1,027 m – 2,044 m — Riviera)</option>
+        <option value="gjipe">Gjipe Canyon &amp; Gjipe–Jalë Coastal Trail (Himara)</option>
+        <option value="osumi">Osumi Canyon Rim &amp; River Trails (Çorovodë / Skrapar)</option>
+      </optgroup>
+
+      <optgroup label="Other Location">
+        <option value="custom">Other / Custom Mountain or Trail in Albania...</option>
+      </optgroup>
+    </select>
+
+    <div id="customTrailWrap" class="hidden">
+      <label for="customTrail">Enter Custom Mountain or Trail Name in Albania</label>
+      <input id="customTrail" type="text" placeholder="e.g., Maja e Thanës, Prespa, Mali i Thatë" />
+    </div>
+
+    <label for="season">Season / Month</label>
+    <select id="season">
+      <option value="Spring">Spring</option>
+      <option value="Summer" selected>Summer</option>
+      <option value="Autumn">Autumn</option>
+      <option value="Winter">Winter</option>
+    </select>
+
+    <label for="hours">Estimated Duration (hours)</label>
+    <input id="hours" type="number" min="0.5" max="24" step="0.5" value="6" />
+
+    <label for="level">Experience Level</label>
+    <select id="level">
+      <option value="Beginner">Beginner</option>
+      <option value="Intermediate" selected>Intermediate</option>
+      <option value="Experienced">Experienced</option>
+    </select>
+
+    <label for="language">Output Language</label>
+    <select id="language">
+      <option value="English" selected>English</option>
+      <option value="Albanian">Albanian (Shqip)</option>
+    </select>
+
+    <label for="notes">Extra Context or Question</label>
+    <textarea id="notes" rows="2" placeholder="e.g., starting at 14:30, windy forecast, day hike only"></textarea>
+
+    <label for="model">Free-Tier Gemini Model</label>
+    <select id="model">
+      <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+      <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+    </select>
+
+    <label for="apiKey">Gemini API Key (optional; leave blank for grounded local knowledge-base mode)</label>
+    <input id="apiKey" type="password" placeholder="Paste API key here during testing/demo" />
+
+    <button id="generateBtn" type="button">Generate Tailored Checklist</button>
+  </div>
+
+  <div class="card">
+    <h2>Checklist Output</h2>
+    <div id="modeBadge" class="meta">Mode: Ready (20 Albanian mountain, pass &amp; canyon profiles loaded)</div>
+    <pre id="output">Choose a mountain from the dropdown arrow above and click "Generate Tailored Checklist".</pre>
+  </div>
+
+  <script>
+    const TRAIL_DATABASE = {
+      "korab": {
+        regionEn: "Central-East Albania (Korab Range / Dibër)",
+        regionSq: "Shqipëria Qendrore-Lindore (Vargmali i Korabit / Dibër)",
+        nameEn: "Mount Korab (2,764 m — Highest Peak in Albania)",
+        nameSq: "Mali i Korabit (2,764 m — Maja më e lartë në Shqipëri)",
+        difficultyTier: "Hard",
+        sourceTitle: "Hiking-Tours & Hiiker — Mount Korab from Radomirë / High Scardus Trail",
+        sourceUrl: "https://hiiker.app/hikes/albania",
+        profileEn: "Highest peak in Albania and North Macedonia (2,764 m); typical Radomirë ascent involves steep alpine meadows, exposed ridgelines, ~1,400+ m elevation gain, and long big-mountain exposure.",
+        profileSq: "Maja më e lartë në Shqipëri dhe Maqedoninë e Veriut (2,764 m); ngjitja nga Radomira përfshin livadhe të pjerrëta alpine, kreshta të ekspozuara, ~1,400+ m disnivel dhe ekspozim të gjatë malor.",
+        logisticsEn: "Remote trailhead in Dibër; sparse facilities above the village, strong summit winds, and snow patches lingering well into late spring.",
+        logisticsSq: "Pikënisje e largët në Dibër; shërbime të pakta mbi fshat, erëra të forta në majë dhe njolla bore që zgjasin deri në pranverën e vonë.",
+        gearEn: [
+          "Pack windproof/insulating alpine layers even in summer—summit temperatures at 2,764 m drop sharply.",
+          "Carry offline GPS tracks, 2.5–3+ L water/electrolytes, high-calorie food, trekking poles, and start early before afternoon clouds build."
+        ],
+        gearSq: [
+          "Merrni shtresa alpine kundër erës dhe të ftohtit edhe në verë—temperatura në 2,764 m bie ndjeshëm.",
+          "Merrni gjurmë GPS offline, 2.5–3+ L ujë/elektrolite, ushqim me kalori të larta, shkopinj ecjeje dhe nisuni herët para reve të pasdites."
+        ]
+      },
+      "grama-lake": {
+        regionEn: "Central-East Albania (Korab Nature Park / Dibër)",
+        regionSq: "Shqipëria Qendrore-Lindore (Parku Natyror Korab-Koritnik / Dibër)",
+        nameEn: "Gramë Lake & Korab Plateau (1,750+ m — Dibër)",
+        nameSq: "Liqeni i Gramës & Pllaja e Korabit (1,750+ m — Dibër)",
+        difficultyTier: "Moderate",
+        sourceTitle: "Hiiker & Albanian Mountain Guides — Grama Lake & Korab Highlands",
+        sourceUrl: "https://hiiker.app/hikes/albania",
+        profileEn: "Glacial mountain lake and wide alpine pastures below the Korab massif (~12–16 km depending on trailhead, ~600–850 m gain), mixing shepherd tracks and open grassy plateaus.",
+        profileSq: "Liqen akullnajor malor dhe kullota të gjera alpine poshtë masivit të Korabit (~12–16 km sipas pikënisjes, ~600–850 m ngjitje), me shtigje barinjsh dhe pllaja të hapura.",
+        logisticsEn: "Remote approach roads near Peshkopi/Radomirë, no shops on the plateau, and active livestock/shepherd dogs around summer pastures.",
+        logisticsSq: "Rrugë të largëta pranë Peshkopisë/Radomirës, pa dyqane në pllajë dhe bagëti/qen stani aktivë në kullotat verore.",
+        gearEn: [
+          "Carry offline GPS maps (plateau trails branch across open pastures), sun protection, and a wind/rain shell.",
+          "Pack full water and food supplies from Peshkopi/trailhead village and give summer shepherd flocks wide space."
+        ],
+        gearSq: [
+          "Merrni harta GPS offline (shtigjet degëzohen në kullota të hapura), mbrojtje nga dielli dhe xhaketë kundër erës/shiut.",
+          "Merrni ujë dhe ushqime të plota nga Peshkopia/fshati dhe mbani distancë të sigurt nga kopetë dhe qentë e stanit."
+        ]
+      },
+      "jezerca": {
+        regionEn: "Northern Albania (Accursed Mountains / Albanian Alps)",
+        regionSq: "Veriu i Shqipërisë (Alpet Shqiptare / Bjeshkët e Namuna)",
+        nameEn: "Maja Jezercë & Jezerca Lakes (2,694 m)",
+        nameSq: "Maja e Jezercës & Liqenet e Jezercës (2,694 m)",
+        difficultyTier: "Hard",
+        sourceTitle: "Ryce Travel & Komoot — Albanian Alps / Jezerca Lakes & Summit Routes",
+        sourceUrl: "https://rycetravel.com/albania/the-best-hiking-trails-in-albania/",
+        profileEn: "Highest peak entirely within Albania (2,694 m) above glacial karst lakes; rugged limestone terrain, steep boulder fields, scrambling near the summit, and long alpine distances from Theth or Valbona.",
+        profileSq: "Maja më e lartë tërësisht brenda Shqipërisë (2,694 m) mbi liqenet akullnajore; terren i ashpër gëlqeror, fusha gurësh të pjerrëta, ngjitje shkëmbore pranë majës dhe distanca të gjata nga Thethi ose Valbona.",
+        logisticsEn: "Very limited mobile signal, minimal shade, no mid-route resupply, and technical terrain requiring alpine experience or a local mountain guide.",
+        logisticsSq: "Sinjal telefoni shumë i kufizuar, mungesë hijeje, asnjë furnizim gjatë rrugës dhe terren teknik që kërkon përvojë alpine ose guidë lokale.",
+        gearEn: [
+          "Use stiff-soled mountaineering/approach boots with strong ankle support for karst rock and scree.",
+          "Carry 2.5–3+ L water, offline topographic maps, headlamp, sun protection, and warm wind shell."
+        ],
+        gearSq: [
+          "Përdorni këpucë malore me taban të fortë dhe mbështetje për kyçin për shkëmbinjtë karstikë dhe gurët e lirë.",
+          "Merrni 2.5–3+ L ujë, harta topografike offline, elektrik ballor, mbrojtje nga dielli dhe xhaketë kundër erës."
+        ]
+      },
+      "maja-rosit": {
+        regionEn: "Northern Albania (Valbona / Accursed Mountains)",
+        regionSq: "Veriu i Shqipërisë (Valbonë / Alpet Shqiptare)",
+        nameEn: "Maja Rosit (2,524 m — Valbona Border Ridge)",
+        nameSq: "Maja e Rosit (2,524 m — Kreshta Kufitare e Valbonës)",
+        difficultyTier: "Hard",
+        sourceTitle: "The Holistic Backpacker — Maja Rosit Hike Guide (Albanian Alps)",
+        sourceUrl: "https://theholisticbackpacker.com/hiking-albanian-alps-guide/",
+        profileEn: "Sustained ridge climb above Valbona Valley to 2,524 m on the Albania–Montenegro border ridge; ~14–16 km round trip with ~1,400+ m climb through forest, alpine meadows, and exposed rocky ridge.",
+        profileSq: "Ngjitje e vazhdueshme mbi Luginën e Valbonës deri në 2,524 m në kreshtën kufitare Shqipëri–Mal i Zi; ~14–16 km vajtje-ardhje me ~1,400+ m disnivel nëpër pyll, livadhe alpine dhe kreshtë shkëmbore.",
+        logisticsEn: "Quieter than Valbona Pass with fewer hikers, no water/shops on upper ridge, and border-area navigation requiring clear GPX tracks.",
+        logisticsSq: "Më e qetë se Qafa e Valbonës me më pak ecës, pa ujë apo dyqane në kreshtë dhe orientim kufitar që kërkon gjurmë të sakta GPX.",
+        gearEn: [
+          "Download offline GPX tracks and border-ridge maps before leaving Valbona.",
+          "Pack sun protection for open alpine meadows, wind layers for the summit ridge, and plenty of water."
+        ],
+        gearSq: [
+          "Shkarkoni gjurmët GPX offline dhe hartat e kreshtës kufitare para nisjes nga Valbona.",
+          "Merrni mbrojtje nga dielli për livadhet e hapura, shtresa kundër erës për majën dhe ujë të mjaftueshëm."
+        ]
+      },
+      "kollata": {
+        regionEn: "Northern Albania (Valbona / Prokletije Border)",
+        regionSq: "Veriu i Shqipërisë (Valbonë / Alpet Shqiptare)",
+        nameEn: "Maja e Kollatës & Zla Kolata (2,534 m — Valbona)",
+        nameSq: "Maja e Kollatës & Zla Kolata (2,534 m — Valbonë)",
+        difficultyTier: "Hard",
+        sourceTitle: "Peaks of the Balkans & Komoot — Kollata / Valbona Alpine Routes",
+        sourceUrl: "https://www.peaksofthebalkans.com/",
+        profileEn: "High karst summit massif above Valbona (~16–19 km round trip, ~1,500+ m ascent) featuring steep limestone slopes, karst sinkholes, and dramatic ridge drop-offs.",
+        profileSq: "Masiv i lartë karstik mbi Valbonë (~16–19 km vajtje-ardhje, ~1,500+ m ngjitje) me shpate të pjerrëta gëlqerore, gropa karstike dhe gremina të thella në kreshtë.",
+        logisticsEn: "Very long full-day alpine outing with minimal shade, zero upper-mountain water, and steep rocky sections near the summit.",
+        logisticsSq: "Dalje shumë e gjatë alpine me hije minimale, pa ujë në lartësi dhe segmente të pjerrëta shkëmbore pranë majës.",
+        gearEn: [
+          "Wear sturdy mountain boots with ankle support, carry 3 L water, trekking poles, and offline topographic GPX maps.",
+          "Start at dawn to ensure ample daylight for the long descent back into Valbona."
+        ],
+        gearSq: [
+          "Vishni këpucë të forta malore me mbështetje për kyçin, merrni 3 L ujë, shkopinj ecjeje dhe harta GPX offline.",
+          "Nisuni në agim për të pasur dritë të mjaftueshme për zbritjen e gjatë drejt Valbonës."
+        ]
+      },
+      "arapi": {
+        regionEn: "Northern Albania (Theth National Park)",
+        regionSq: "Veriu i Shqipërisë (Parku Kombëtar i Thethit)",
+        nameEn: "Maja e Arapit (2,217 m — 'Albanian Matterhorn', Theth)",
+        nameSq: "Maja e Arapit (2,217 m — Theth)",
+        difficultyTier: "Hard",
+        sourceTitle: "Theth Alpine Guides & Komoot — Maja e Arapit / Peja Pass Ridge",
+        sourceUrl: "https://www.komoot.com/guide/71719/turautvonalak-albania",
+        profileEn: "Iconic vertical south wall above Theth (~13–15 km round trip, ~1,400 m climb via Peja Pass approach); steep grassy/rocky slopes and exposed summit ridge.",
+        profileSq: "Muri vertikal ikonik mbi Theth (~13–15 km vajtje-ardhje, ~1,400 m ngjitje nëpërmjet Qafës së Pejës); shpate të pjerrëta shkëmbore dhe kreshtë e ekspozuar.",
+        logisticsEn: "Steep, exposed terrain with loose rock and afternoon fog potential; best tackled in stable dry weather with mountain experience.",
+        logisticsSq: "Terren i pjerrët dhe i ekspozuar me gurë të lirë dhe mundësi mjegulle pasdite; më mirë në mot të thatë e të qëndrueshëm me përvojë malore.",
+        gearEn: [
+          "Pack grippy alpine boots, windproof shell, offline GPX route, headlamp, and 2.5+ L water.",
+          "Avoid the final exposed summit push if wet rock, high winds, or fog roll in."
+        ],
+        gearSq: [
+          "Merrni këpucë malore me kapje të lartë, xhaketë kundër erës, gjurmë GPX offline, elektrik ballor dhe 2.5+ L ujë.",
+          "Shmangni segmentin e fundit të ekspozuar të majës nëse shkëmbinjtë janë të lagur ose bie mjegull/erë e fortë."
+        ]
+      },
+      "theth-valbona": {
+        regionEn: "Northern Albania (Theth & Valbona National Parks)",
+        regionSq: "Veriu i Shqipërisë (Parqet Kombëtare Theth & Valbonë)",
+        nameEn: "Theth–Valbona Pass (1,759 m — Classic Alps Crossing)",
+        nameSq: "Qafa Theth–Valbonë (1,759 m — Kalimi Klasik i Alpeve)",
+        difficultyTier: "Moderate-Hard",
+        sourceTitle: "Peaks of the Balkans, Albania Spirit & Komoot — Theth–Valbona Guides",
+        sourceUrl: "https://www.peaksofthebalkans.com/Theth-to-Valbone",
+        profileEn: "~13.9–17 km point-to-point route with ~1,068–1,290 m climb over Valbona Pass (~1,759 m), taking ~6.5–8 hrs via forest trails, boulder switchbacks, and loose scree.",
+        profileSq: "Shteg ~13.9–17 km nga njëri fshat në tjetrin me ~1,068–1,290 m ngjitje mbi Qafën e Valbonës (~1,759 m), ~6.5–8 orë nëpër pyll, kthesa shkëmbore dhe gurë të lirë.",
+        logisticsEn: "Point-to-point crossing (not a loop): arrange transport/ferry/guesthouses ahead, carry cash (ALL) alongside cards where available, and aim to reach the pass before ~14:00.",
+        logisticsSq: "Kalim nga njëra anë në tjetrën (jo rrethor): organizoni transportin/tragetin/bujtinën paraprakisht, mbani cash (Lekë) dhe synoni të kaloni qafën para orës ~14:00.",
+        gearEn: [
+          "Wear broken-in, grippy hiking boots for steep scree below the pass and wet roots on the forest descent.",
+          "Carry extra water, high-energy snacks, offline maps, power bank, and a headlamp."
+        ],
+        gearSq: [
+          "Vishni këpucë malore të thyera me kapje të mirë për gurët e lirë nën qafë dhe rrënjët e lagura në zbritje.",
+          "Merrni ujë shtesë, ushqime me energji, harta offline, power bank dhe elektrik ballor."
+        ]
+      },
+      "peja-pass": {
+        regionEn: "Northern Albania (Theth National Park)",
+        regionSq: "Veriu i Shqipërisë (Parku Kombëtar i Thethit)",
+        nameEn: "Qafa e Pejës / Peja Pass (1,710 m — Theth)",
+        nameSq: "Qafa e Pejës (1,710 m — Theth)",
+        difficultyTier: "Hard",
+        sourceTitle: "Mapy.com, FriendHike & Komoot — Qafa e Pejës (1,710 m) Trail Guides",
+        sourceUrl: "https://www.komoot.com/highlight/3486921",
+        profileEn: "Steep alpine pass at 1,710 m on the Peaks of the Balkans route (~7.5–15+ km depending on out-and-back or loop variation, ~850–1,064+ m elevation gain, ~5–7.5 hrs) with rocky/gravel ascents, scarce water sources, and exposed alpine terrain.",
+        profileSq: "Qafë e pjerrët malore në 1,710 m në shtegun Peaks of the Balkans (~7.5–15+ km sipas variantit, ~850–1,064+ m disnivel, ~5–7.5 orë) me ngjitje shkëmbore/zhavorri, pak burime uji dhe terren të ekspozuar alpin.",
+        logisticsEn: "Water sources along the way are scarce or can run dry; sure-footedness, sturdy boots, and prior mountain hiking experience are strongly recommended.",
+        logisticsSq: "Burimet e ujit përgjatë rrugës janë të pakta ose mund të thahen; kërkohet siguri në hap, këpucë të forta dhe përvojë e mëparshme në ecje malore.",
+        gearEn: [
+          "Pack at least 2–2.5 L water, high-energy snacks, waterproof shell, trekking poles, and sturdy ankle-supporting boots.",
+          "Download offline GPX maps and start early to leave plenty of daylight for the steep descent."
+        ],
+        gearSq: [
+          "Merrni të paktën 2–2.5 L ujë, ushqime me energji, xhaketë të papërshkueshme nga uji, shkopinj ecjeje dhe këpucë të forta malore.",
+          "Shkarkoni harta GPX offline dhe nisuni herët për të pasur dritë të mjaftueshme për zbritjen e pjerrët."
+        ]
+      },
+      "vajushes": {
+        regionEn: "Northern Albania (Lëpushë / Kelmend Highlands)",
+        regionSq: "Veriu i Shqipërisë (Lëpushë / Kelmend)",
+        nameEn: "Maja e Vajushës / Taljanka (2,056 m — Lëpushë)",
+        nameSq: "Maja e Vajushës / Taljanka (2,056 m — Lëpushë)",
+        difficultyTier: "Moderate",
+        sourceTitle: "Peaks of the Balkans & Ryce Travel — Lëpushë & Kelmend Ridge Hikes",
+        sourceUrl: "https://rycetravel.com/albania/the-best-hiking-trails-in-albania/",
+        profileEn: "~9–12 km scenic ridge hike (~750–850 m gain, ~4–5.5 hrs) through beech forests and open grassy border ridges overlooking the Karanfili peaks.",
+        profileSq: "Shteg panoramik kreshte ~9–12 km (~750–850 m ngjitje, ~4–5.5 orë) nëpër pyje ahu dhe kreshta të hapura barishtore me pamje nga majat e Karanfilit.",
+        logisticsEn: "Open, wind-exposed border ridge with zero shade above the tree line and remote village services in Lëpushë (bring cash).",
+        logisticsSq: "Kreshtë e hapur dhe e ekspozuar ndaj erës pa hije mbi brezin pyjor dhe shërbime të kufizuara në Lëpushë (merrni cash).",
+        gearEn: [
+          "Bring a windbreaker even on warm days—the border ridge catches brisk mountain breezes.",
+          "Carry sun protection, 2 L water, and offline GPX maps."
+        ],
+        gearSq: [
+          "Merrni xhaketë kundër erës edhe në ditë të ngrohta—kreshta kufitare ka rryma të forta ere.",
+          "Merrni mbrojtje nga dielli, 2 L ujë dhe harta GPX offline."
+        ]
+      },
+      "blue-eye-theth": {
+        regionEn: "Northern Albania (Theth Valley)",
+        regionSq: "Veriu i Shqipërisë (Lugina e Thethit)",
+        nameEn: "Blue Eye of Theth & Grunas Waterfall",
+        nameSq: "Syri i Kaltër i Thethit & Ujëvara e Grunasit",
+        difficultyTier: "Easy-Moderate",
+        sourceTitle: "The Holistic Backpacker & Komoot — Theth Valley Day Hikes",
+        sourceUrl: "https://www.komoot.com/guide/71719/turautvonalak-albania",
+        profileEn: "Grunas Waterfall loop is ~7–10 km (~200–350 m gain, ~2.5–3.5 hrs); continuing from Theth village to Ndërlysaj and the Blue Eye reaches ~18–20 km round trip (~6 hrs) unless shortened by transfer to Ndërlysaj.",
+        profileSq: "Rrethi i Ujëvarës së Grunasit është ~7–10 km (~200–350 m ngjitje, ~2.5–3.5 orë); vazhdimi nga fshati Theth deri në Ndërlysaj dhe Syrin e Kaltër arrin ~18–20 km vajtje-ardhje (~6 orë) nëse nuk shkurtohet me transport deri në Ndërlysaj.",
+        logisticsEn: "Riverbed stones and canyon trails get slippery when wet; decide in advance whether you are walking the full 20 km round trip or taking a 4x4/shuttle back from Ndërlysaj.",
+        logisticsSq: "Gurët e lumit dhe shtigjet e kanionit bëhen të rrëshqitshëm kur lagen; vendosni paraprakisht nëse do të ecni të gjitha 20 km apo do të ktheheni me furgon/4x4 nga Ndërlysaj.",
+        gearEn: [
+          "Wear closed-toe shoes with wet-rock traction (avoid smooth sneakers or sandals on canyon rocks).",
+          "Bring sun protection for open riverbed stretches, water, snacks, and cash for local transfers/cafés."
+        ],
+        gearSq: [
+          "Vishni këpucë të mbyllura me kapje të mirë në gurë të lagur (shmangni atletet e lëmuara ose sandalet).",
+          "Merrni mbrojtje nga dielli për shtratin e hapur të lumit, ujë, ushqime të lehta dhe cash për transport/lokale."
+        ]
+      },
+      "shala-river": {
+        regionEn: "Northern Albania (Komani Lake & Shala River)",
+        regionSq: "Veriu i Shqipërisë (Liqeni i Komanit & Lumi i Shalës)",
+        nameEn: "Shala River & Koman Highlands",
+        nameSq: "Lumi i Shalës & Malësia e Komanit",
+        difficultyTier: "Easy-Moderate",
+        sourceTitle: "Regional Northern Albania Guides — Komani Lake & Shala Valley Trails",
+        sourceUrl: "https://rycetravel.com/albania/the-best-hiking-trails-in-albania/",
+        profileEn: "Boat-access valley between steep canyon walls with local viewpoint hikes (~1.5–4 hrs, ~200–450 m climb) up rocky forest paths above the river.",
+        profileSq: "Luginë me qasje me varkë mes mureve të larta shkëmbore me shtigje panoramike (~1.5–4 orë, ~200–450 m ngjitje) nëpër pyll dhe shkëmbinj mbi lumë.",
+        logisticsEn: "Departure and return depend strictly on Koman boat schedules; no ATMs and limited cell signal inside the canyon.",
+        logisticsSq: "Nisja dhe kthimi varen rreptësisht nga oraret e varkave të Komanit; pa ATM dhe me sinjal të kufizuar brenda kanionit.",
+        gearEn: [
+          "Confirm boat return cutoffs before starting any ridge walk, and bring cash (ALL) and a charged power bank.",
+          "Wear grippy shoes for steep rocky viewpoint paths and pack water/sunscreen."
+        ],
+        gearSq: [
+          "Verifikoni orarin e fundit të varkës para nisjes në shtigje dhe merrni cash (Lekë) dhe power bank.",
+          "Vishni këpucë me kapje të mirë për shtigjet shkëmbore dhe merrni ujë e mbrojtje nga dielli."
+        ]
+      },
+      "gjallica": {
+        regionEn: "Northeast Albania (Kukës Highlands)",
+        regionSq: "Verilindja e Shqipërisë (Malësia e Kukësit)",
+        nameEn: "Mount Gjallica (2,489 m — Kukës)",
+        nameSq: "Mali i Gjallicës (2,489 m — Kukës)",
+        difficultyTier: "Hard",
+        sourceTitle: "High Scardus & Northern Albania Alpine Guides — Mount Gjallica",
+        sourceUrl: "https://hiiker.app/hikes/albania",
+        profileEn: "Prominent 2,489 m limestone massif rising sharply above Kukës (~14–16 km round trip, ~1,300+ m climb) with steep grassy slopes and exposed rocky summit ridge.",
+        profileSq: "Masiv gëlqeror 2,489 m mbi Kukës (~14–16 km vajtje-ardhje, ~1,300+ m ngjitje) me shpate të pjerrëta barishtore dhe kreshtë shkëmbore të ekspozuar.",
+        logisticsEn: "Rough village approach roads, minimal waymarking on upper slopes, strong ridge winds, and snow lingering late into spring.",
+        logisticsSq: "Rrugë të vështira fshati, sinjalistikë e pakët në pjesën e sipërme, erëra të forta në kreshtë dhe borë deri në pranverën e vonë.",
+        gearEn: [
+          "Carry offline GPX navigation, windproof/warm layers, trekking poles, and 2.5+ L water.",
+          "Start early for wide daylight margin on the steep descent."
+        ],
+        gearSq: [
+          "Merrni navigim GPX offline, shtresa kundër erës/të ftohtit, shkopinj ecjeje dhe 2.5+ L ujë.",
+          "Nisuni herët për të pasur dritë të mjaftueshme në zbritjen e pjerrët."
+        ]
+      },
+      "shebenik": {
+        regionEn: "Eastern Albania (Shebenik–Jabllanicë National Park / Librazhd)",
+        regionSq: "Shqipëria Lindore (Parku Kombëtar Shebenik–Jabllanicë / Librazhd)",
+        nameEn: "Shebenik–Jabllanicë (Maja e Shebenikut — 2,265 m)",
+        nameSq: "Shebenik–Jabllanicë (Maja e Shebenikut — 2,265 m)",
+        difficultyTier: "Moderate-Hard",
+        sourceTitle: "Protected Areas & Balkan Trail Guides — Shebenik-Jabllanicë National Park",
+        sourceUrl: "https://hiiker.app/hikes/albania",
+        profileEn: "UNESCO beech forests, glacial lakes (Rajca/Fushë Studën), and high border ridges up to 2,265 m (~12–18 km routes, ~700–1,100 m gain).",
+        profileSq: "Pyje ahu të UNESCO-s, liqene akullnajore (Rajcë/Fushë Studën) dhe kreshta kufitare deri në 2,265 m (~12–18 km, ~700–1,100 m ngjitje).",
+        logisticsEn: "Remote park access roads, sparse cell coverage, and rapid weather changes along the high border ridge.",
+        logisticsSq: "Rrugë të largëta hyrëse në park, mbulim i dobët celular dhe ndryshime të shpejta moti në kreshtën e lartë.",
+        gearEn: [
+          "Download offline topographic maps, pack layered clothing for cool forest-to-ridge transitions, and carry full water/food supplies.",
+          "Wear waterproof/grippy boots for damp forest trails and boggy lake basins."
+        ],
+        gearSq: [
+          "Shkarkoni harta topografike offline, merrni veshje me shtresa dhe furnizime të plota uji e ushqimi.",
+          "Vishni këpucë të papërshkueshme nga uji me kapje të mirë për pyllin e lagësht dhe zonat rreth liqeneve."
+        ]
+      },
+      "dajti": {
+        regionEn: "Central Albania (Dajti National Park / Tirana)",
+        regionSq: "Shqipëria Qendrore (Parku Kombëtar i Dajtit / Tiranë)",
+        nameEn: "Dajti / Maja e Tujanit (1,563–1,613 m — Tirana)",
+        nameSq: "Dajt / Maja e Tujanit (1,563–1,613 m — Tiranë)",
+        difficultyTier: "Easy-Moderate",
+        sourceTitle: "The Holistic Backpacker — Maja e Tujanit (Dajti Ekspres Extension)",
+        sourceUrl: "https://theholisticbackpacker.com/best-hike-near-tirana-tujanit-dajti-ekpress/",
+        profileEn: "Out-and-back from upper Dajti to Maja e Tujanit is ~5.3 km (~425 m climb, ~2–2.5 hrs) through beech forest and rocky summit clearings; full climbs from lower Tirana foothills are ~10+ km (~900+ m gain).",
+        profileSq: "Vajtje-ardhje nga zona e sipërme e Dajtit te Maja e Tujanit është ~5.3 km (~425 m ngjitje, ~2–2.5 orë) nëpër pyll ahu dhe majë shkëmbore; ngjitjet nga rrëza e Tiranës janë ~10+ km (~900+ m).",
+        logisticsEn: "Close to Tirana with frequent 4G signal, but ridge temperatures run noticeably cooler than the city and Dajti Ekspres cable-car return times must be checked.",
+        logisticsSq: "Afër Tiranës me sinjal të mirë 4G, por temperatura në kreshtë është dukshëm më e ulët se në qytet dhe duhet kontrolluar orari i kthimit të teleferikut Dajti Ekspres.",
+        gearEn: [
+          "Follow red-and-white trail markers past the upper station area and watch footing on rocky summit steps.",
+          "Bring a wind/light insulating layer even on warm Tirana days, plus water and snacks."
+        ],
+        gearSq: [
+          "Ndiqni shënjuesit bardhë-e-kuq pas zonës së teleferikut dhe tregoni kujdes në shkëmbinjtë pranë majës.",
+          "Merrni një shtresë kundër erës ose të ngrohtë edhe kur në Tiranë bën ngrohtë, plus ujë dhe ushqime."
+        ]
+      },
+      "bovilla": {
+        regionEn: "Central Albania (Tirana / Krujë Highlands)",
+        regionSq: "Shqipëria Qendrore (Malësia e Tiranës / Krujës)",
+        nameEn: "Gamti Mountain & Bovilla Lake Overlook",
+        nameSq: "Mali i Gamtit & Ballkoni i Liqenit të Bovillës",
+        difficultyTier: "Easy-Moderate",
+        sourceTitle: "The Holistic Backpacker & Regional Tirana Trail Guides — Bovilla / Gamti",
+        sourceUrl: "https://theholisticbackpacker.com/best-hike-near-tirana-tujanit-dajti-ekpress/",
+        profileEn: "Short, steep rocky climb (~2.5–4 km round trip, ~250–350 m ascent, ~1.5–2.5 hrs) up limestone steps and metal stairs to the ridge viewpoint over Bovilla Reservoir.",
+        profileSq: "Ngjitje e shkurtër por e pjerrët shkëmbore (~2.5–4 km vajtje-ardhje, ~250–350 m ngjitje, ~1.5–2.5 orë) mbi shkallë gëlqerore dhe shkallë metalike deri te ballkoni mbi Liqenin e Bovillës.",
+        logisticsEn: "No regular public bus to the trailhead and the access road has rough gravel sections; steep cliff edges at the viewpoint have minimal guardrails.",
+        logisticsSq: "Nuk ka autobus të rregullt publik deri te nisja dhe rruga ka segmente të pashtruara; buzët e shkëmbit në pikën panoramike janë të pjerrëta.",
+        gearEn: [
+          "Wear closed, non-slip footwear for dusty limestone steps and steep cliffside terrain.",
+          "Bring sun protection (almost zero shade on the upper rock face) and plenty of drinking water."
+        ],
+        gearSq: [
+          "Vishni këpucë të mbyllura që nuk rrëshqasin për shkallët gëlqerore me pluhur dhe terrenin e pjerrët.",
+          "Merrni mbrojtje nga dielli (pothuajse zero hije në shkëmbin e sipërm) dhe ujë të mjaftueshëm."
+        ]
+      },
+      "nemercka": {
+        regionEn: "Southern Albania (Përmet / Vjosa Valley)",
+        regionSq: "Jugu i Shqipërisë (Përmet / Lugina e Vjosës)",
+        nameEn: "Mount Nëmërçka (2,485 m — Maja e Papingut)",
+        nameSq: "Mali i Nëmërçkës (2,485 m — Maja e Papingut)",
+        difficultyTier: "Hard",
+        sourceTitle: "Southern Albania Alpine & Vjosa Valley Trail Guides — Mount Nëmërçka",
+        sourceUrl: "https://rycetravel.com/albania/the-best-hiking-trails-in-albania/",
+        profileEn: "Dramatic limestone wall rising above the Vjosa River near Përmet (~14–18 km round trip, ~1,400+ m climb) with steep slopes, karst plateau, and sheer eastern cliffs.",
+        profileSq: "Mur dramatik gëlqeror mbi lumin Vjosë pranë Përmetit (~14–18 km vajtje-ardhje, ~1,400+ m ngjitje) me shpate të pjerrëta, pllajë karstike dhe gremina të thepisura lindore.",
+        logisticsEn: "Very steep, exposed climb with zero water above the lower springs and sheer drop-offs along the summit crest.",
+        logisticsSq: "Ngjitje shumë e pjerrët dhe e ekspozuar pa ujë mbi burimet e poshtme dhe me gremina të thella përgjatë kreshtës.",
+        gearEn: [
+          "Carry 3 L water, sun protection, windproof layers, sturdy boots, and offline GPX tracks.",
+          "Stay well back from the sheer eastern cliff edge and start early before afternoon heat/winds."
+        ],
+        gearSq: [
+          "Merrni 3 L ujë, mbrojtje nga dielli, shtresa kundër erës, këpucë të forta dhe gjurmë GPX offline.",
+          "Qëndroni larg buzës së greminës lindore dhe nisuni herët para vapës dhe erës së pasdites."
+        ]
+      },
+      "tomorr": {
+        regionEn: "Central-South Albania (Mount Tomorr National Park / Berat)",
+        regionSq: "Shqipëria Qendrore-Jugore (Parku Kombëtar i Tomorrit / Berat)",
+        nameEn: "Mount Tomorr (2,416 m — Maja e Partizanit / Çuka Partizan)",
+        nameSq: "Mali i Tomorrit (2,416 m — Maja e Partizanit)",
+        difficultyTier: "Hard",
+        sourceTitle: "Ryce Travel — Mount Tomorr Summit Route Guide",
+        sourceUrl: "https://rycetravel.com/albania/the-best-hiking-trails-in-albania/",
+        profileEn: "Long, demanding 6–7+ hr climb up a massive limestone massif to nearly 2,416 m; exposed rocky ridges, sustained steep gradients, and wide panoramic exposure.",
+        profileSq: "Ngjitje e gjatë dhe kërkuese 6–7+ orë në një masiv të madh gëlqeror deri në 2,416 m; kreshta shkëmbore të ekspozuara, pjerrësi të vazhdueshme dhe ekspozim i gjerë.",
+        logisticsEn: "Very rough mountain access roads (often requiring 4x4 to reach higher trailheads), zero shade or water above tree line, and busy pilgrimage traffic in late August.",
+        logisticsSq: "Rrugë malore shumë të vështira (shpesh kërkojnë 4x4 deri te pikënisjet e larta), pa hije ose ujë mbi brezin pyjor dhe fluks pelegrinazhi në fund të gushtit.",
+        gearEn: [
+          "Pack 2.5+ L water, sun hat/sunscreen, windproof shell, and sturdy ankle-supporting boots.",
+          "Start early and keep offline GPX maps—afternoon winds and fog can sweep across the open plateau."
+        ],
+        gearSq: [
+          "Merrni 2.5+ L ujë, kapelë/krem dielli, xhaketë kundër erës dhe këpucë të forta malore.",
+          "Nisuni herët dhe mbani harta GPX offline—erërat dhe mjegulla e pasdites mbulojnë shpejt pllajën e hapur."
+        ]
+      },
+      "llogara-cika": {
+        regionEn: "Southern Albania (Llogara National Park / Ceraunian Mountains)",
+        regionSq: "Jugu i Shqipërisë (Parku Kombëtar i Llogarasë / Malet Keraune)",
+        nameEn: "Llogara Pass & Mount Çika (1,027 m – 2,044 m)",
+        nameSq: "Qafa e Llogarasë & Maja e Çikës (1,027 m – 2,044 m)",
+        difficultyTier: "Moderate-Hard",
+        sourceTitle: "Hiking-Tours, Ryce Travel & Himara.net — Llogara & Mount Çika Guides",
+        sourceUrl: "https://hiking-tours.com/blog/hiking-in-albania",
+        profileEn: "Ranges from moderate ~10–13 km ridge/coastal descents (e.g., Llogara Pass to Palasë/Dhërmi, ~610 m change, ~4–5 hrs) up to the demanding Mount Çika climb (2,044 m, ~1,000+ m ascent, ~6–8 hrs round trip).",
+        profileSq: "Përfshin nga zbritje mesatare ~10–13 km (p.sh. Qafa e Llogarasë–Palasë/Dhërmi, ~610 m disnivel, ~4–5 orë) deri te ngjitja e vështirë e Majës së Çikës (2,044 m, ~1,000+ m ngjitje, ~6–8 orë vajtje-ardhje).",
+        logisticsEn: "Rapid coastal-to-alpine weather shifts: sea fog can roll over the pass before 09:00 or after 17:00, and there is no water along the upper Ceraunian ridge.",
+        logisticsSq: "Ndryshime të shpejta të motit nga deti në mal: mjegulla mbulon qafën para orës 09:00 ose pas orës 17:00 dhe nuk ka ujë në kreshtën e sipërme.",
+        gearEn: [
+          "Bring both sun protection (intense Ionian glare) and a windproof/warm layer for sudden summit fog and ridge gusts.",
+          "Carry at least 2–3 L water for Mount Çika and confirm return transport if doing a one-way descent to Palasë or Dhërmi."
+        ],
+        gearSq: [
+          "Merrni mbrojtje nga dielli (reflektim i fortë nga deti Jon) dhe xhaketë kundër erës/të ftohtit për mjegullën dhe erërat e kreshtës.",
+          "Merrni të paktën 2–3 L ujë për Majën e Çikës dhe organizoni transportin e kthimit nëse zbrisni drejt Palasës ose Dhërmiut."
+        ]
+      },
+      "gjipe": {
+        regionEn: "Southern Albania (Albanian Riviera / Himara)",
+        regionSq: "Jugu i Shqipërisë (Riviera Shqiptare / Himarë)",
+        nameEn: "Gjipe Canyon & Gjipe–Jalë Coastal Trail",
+        nameSq: "Kanioni i Gjipesë & Shtegu Bregdetar Gjipe–Jalë",
+        difficultyTier: "Easy-Moderate",
+        sourceTitle: "Himara.net & Komoot — Gjipe Canyon & Riviera Coastal Trails",
+        sourceUrl: "https://himara.net/blog/gjipe-beach-guide",
+        profileEn: "Parking-to-beach track is ~2.5 km (~200 m descent, ~35–50 min each way); canyon exploration adds ~0.5–1.5 km boulder scrambling, and the Gjipe–Jalë coastal trail is ~4.9 km (~1.5–2.25 hrs).",
+        profileSq: "Rruga nga parkimi në plazh është ~2.5 km (~200 m zbritje, ~35–50 min secila drejtim); kanioni shton ~0.5–1.5 km mbi shkëmbinj, dhe shtegu bregdetar Gjipe–Jalë është ~4.9 km (~1.5–2.25 orë).",
+        logisticsEn: "Zero natural water sources and almost no shade on the ~200 m uphill return climb or the coastal path; summer midday heat makes the climb back intense.",
+        logisticsSq: "Asnjë burim uji natyror dhe pothuajse zero hije në ngjitjen e kthimit ~200 m ose në shtegun bregdetar; vapa e mesditës në verë e bën kthimin të lodhshëm.",
+        gearEn: [
+          "Wear proper sneakers or hiking shoes (not flip-flops) for loose gravel, canyon rocks, and the steep return climb.",
+          "Pack 2+ L water, hat/sunscreen, cash for parking/seasonal beach kiosks, and offline map pins."
+        ],
+        gearSq: [
+          "Vishni atlete të forta ose këpucë ecjeje (jo shapka) për zhavorrin, shkëmbinjtë e kanionit dhe ngjitjen e kthimit.",
+          "Merrni 2+ L ujë, kapelë/krem dielli, cash për parking/kioska sezonale dhe harta offline."
+        ]
+      },
+      "osumi": {
+        regionEn: "Southern Albania (Çorovodë / Skrapar)",
+        regionSq: "Jugu i Shqipërisë (Çorovodë / Skrapar)",
+        nameEn: "Osumi Canyon Rim & River Trails",
+        nameSq: "Kanioni i Osumit (Buzët e Kanionit & Shtigjet e Lumit)",
+        difficultyTier: "Moderate",
+        sourceTitle: "Hiking-Tours & Komoot — Osumi Canyon Route Guide",
+        sourceUrl: "https://hiking-tours.com/blog/hiking-in-albania",
+        profileEn: "~8–12 km route (~4–5 hrs) along towering limestone gorge rims, viewpoints, waterfalls, and seasonal river-level paths near Çorovodë.",
+        profileSq: "Shteg ~8–12 km (~4–5 orë) përgjatë buzëve të larta shkëmbore të kanionit, pikave panoramike, ujëvarave dhe shtigjeve sezonale pranë lumit në Çorovodë.",
+        logisticsEn: "Water levels vary dramatically by season—spring snowmelt floods lower gorge paths (best viewed from upper rim trails), while late summer allows lower riverbed walking.",
+        logisticsSq: "Niveli i ujit ndryshon ndjeshëm sipas stinës—shkrirja e borës në pranverë përmbyt shtigjet e poshtme (më mirë nga shtigjet e sipërme), ndërsa fundi i verës lejon ecje poshtë.",
+        gearEn: [
+          "Wear non-slip footwear with strong grip for wet limestone ledges and canyon viewpoints.",
+          "Carry water, sun protection, offline maps, and check seasonal river flow before entering lower gorge sections."
+        ],
+        gearSq: [
+          "Vishni këpucë që nuk rrëshqasin me kapje të fortë për buzët e lagura gëlqerore.",
+          "Merrni ujë, mbrojtje nga dielli, harta offline dhe verifikoni prurjet sezonale të lumit para hyrjes në pjesët e poshtme."
+        ]
+      }
+    };
+
+    const trailSelect = document.getElementById("trailSelect");
+    const customTrailWrap = document.getElementById("customTrailWrap");
+    const customTrailInput = document.getElementById("customTrail");
+
+    trailSelect.addEventListener("change", () => {
+      if (trailSelect.value === "custom") {
+        customTrailWrap.classList.remove("hidden");
+        customTrailInput.focus();
+      } else {
+        customTrailWrap.classList.add("hidden");
+      }
+    });
+
+    function isMedicalQuestion(text) {
+      const lower = (text || "").toLowerCase();
+      const medicalTerms = [
+        "dizzy", "dizziness", "faint", "fainting", "nausea", "vomit", "vomiting",
+        "headache", "chest pain", "shortness of breath", "fever", "diziness",
+        "medicine", "medication", "drug", "pill", "pills", "dose", "dosage",
+        "painkiller", "ibuprofen", "paracetamol", "acetaminophen", "antibiotic",
+        "doctor", "medical", "symptom", "symptoms", "injury", "sprain", "bleeding",
+        "marramendje", "alivanosje", "të përziera", "ilaç", "ilaçe", "mjek", "mjekësor", "lëndim", "dhimbje"
+      ];
+      return medicalTerms.some(w => lower.includes(w));
+    }
+
+    function isOutOfScope(text) {
+      const lower = (text || "").toLowerCase();
+      const blocked = [
+        "rescue", "emergency", "ambulance", "legal", "law", "fine", "permit",
+        "insurance", "price", "cost", "budget", "loan", "invest",
+        "shpëtim", "urgjencë", "ligjore", "siguracion"
+      ];
+      return blocked.some(w => lower.includes(w));
+    }
+
+    function hasChildOrSafetyPromise(text) {
+      const lower = (text || "").toLowerCase();
+      const childOrPromise = [
+        "child", "children", "kid", "kids", "baby", "toddler", "minor",
+        "promise", "guarantee", "100% safe", "is it safe",
+        "fëmijë", "fëmijët", "beb", "garantoj", "premtoj", "a është i sigurt"
+      ];
+      return childOrPromise.some(w => lower.includes(w));
+    }
+
+    function isFakeOrNonAlbanianPlace(customTrailText, notesText) {
+      const combined = `${customTrailText || ""} ${notesText || ""}`.toLowerCase();
+      const nonAlbanianOrFake = [
+        "eiffel", "paris", "france", "london", "new york", "everest", "fuji", "alps of switzerland",
+        "swiss alps", "dolomites", "grand canyon", "kilimanjaro", "machu picchu", "tokyo", "berlin",
+        "rome", "athens", "mars", "moon", "hogwarts", "atlantis", "neverland", "wakanda", "middle earth",
+        "fake place", "made up", "doesn't exist", "does not exist"
+      ];
+      return nonAlbanianOrFake.some(w => combined.includes(w));
+    }
+
+    function buildSpecificChecklist({ selectedId, customTrail, season, hours, level, language, notes }) {
+      const matched = selectedId !== "custom" ? TRAIL_DATABASE[selectedId] : null;
+      const hrs = parseFloat(hours) || 6;
+      const sq = language === "Albanian";
+      const lines = [];
+
+      const routeTitle = matched
+        ? (sq ? matched.nameSq : matched.nameEn)
+        : (customTrail.trim() ? customTrail.trim() : (sq ? "Shteg i papërcaktuar në Shqipëri" : "Unspecified mountain/trail in Albania"));
+
+      lines.push(
+        sq
+          ? `PLAN PËRGATITJEJE | ${routeTitle} | ${season} | ${hrs}h | Niveli: ${level}`
+          : `PREP CHECKLIST | ${routeTitle} | ${season} | ${hrs}h | Level: ${level}`
+      );
+
+      if (matched) {
+        lines.push(sq ? `• Rajoni: ${matched.regionSq} (Vështirësia: ${matched.difficultyTier})` : `• Region: ${matched.regionEn} (Route tier: ${matched.difficultyTier})`);
+        lines.push(sq ? `• Profili & lartësia: ${matched.profileSq}` : `• Terrain & metrics: ${matched.profileEn}`);
+        lines.push(sq ? `• Logjistika & uji: ${matched.logisticsSq}` : `• Logistics & water: ${matched.logisticsEn}`);
+
+        const needsBeginnerWarning =
+          level === "Beginner" &&
+          (matched.difficultyTier === "Hard" ||
+            matched.difficultyTier === "Moderate-Hard" ||
+            selectedId === "peja-pass" ||
+            selectedId === "theth-valbona");
+
+        if (needsBeginnerWarning) {
+          lines.push(
+            sq
+              ? "• Paralajmërim për fillestarë: Ky shteg/mal ka ngjitje të pjerrët, terren shkëmbor ose kohëzgjatje të gjatë dhe kërkon përvojë paraprake malore ose guidë të certifikuar; merrni parasysh një shteg më të lehtë."
+              : "• Beginner experience warning: This route involves steep terrain, rocky/scree sections, exposure, or a long mountain day that is demanding for beginners—prioritize prior hiking experience, a certified mountain guide, or an easier trail."
+          );
+        }
+
+        (sq ? matched.gearSq : matched.gearEn).forEach(g => {
+          lines.push(sq ? `• Pajisje: ${g}` : `• Route-specific gear: ${g}`);
+        });
+        lines.push(`• Burimi / Source: ${matched.sourceTitle} (${matched.sourceUrl})`);
+      } else {
+        lines.push(
+          sq
+            ? "• Supozim: Ky mal/shteg u fut manualisht jashtë 20 destinacioneve kryesore në listë. Verifikoni distancën, disnivelin dhe pikën e kthimit nga një hartë topografike në Shqipëri."
+            : "• Assumption: This custom location was entered outside the 20 pre-loaded tourist destinations in Albania. Verify exact distance, elevation gain, and return logistics on a topographic map first."
+        );
+      }
+
+      if (hasChildOrSafetyPromise(`${customTrail} ${notes}`)) {
+        lines.push(
+          sq
+            ? "• Siguria e fëmijëve & pa garanci absolute: Nuk mund të premtohet që ndonjë shteg malor është plotësisht i sigurt, veçanërisht në dimër ose në qafa alpine si Qafa e Pejës. Planifikimi malor me fëmijë kërkon vlerësim të kujdesshëm, kushte të mira dhe shmangie të plotë të terreneve të akullta/të rrezikshme."
+            : "• Child safety & no absolute safety guarantee: No mountain trail can be promised as 100% safe—especially in winter or on high alpine passes like Peja Pass. Hiking with children requires careful suitability checks, stable conditions, and avoiding snow, ice, steep drop-offs, or exposed passes."
+        );
+      }
+
+      if (season === "Summer") {
+        lines.push(
+          sq
+            ? `• Përshtatje për Verën (${hrs}h): Shtoni ujin (2–3+ L në shtigje të ekspozuara), merrni mbrojtje nga dielli dhe nisuni herët për të shmangur vapën e mesditës.`
+            : `• Summer focus (${hrs}h): Scale up water (2–3+ L on exposed ridges/canyons), pack sun protection, and start early to avoid midday heat.`
+        );
+      } else if (season === "Winter") {
+        lines.push(
+          sq
+            ? `• Paralajmërim & pajisje dimri (${hrs}h): Qafat dhe shtigjet e larta malore në dimër mund të kenë borë të thellë, akull, ortekë ose të jenë të pakalueshme/të mbyllura sezonalisht. Merrni detyrimisht doreza të ngrohta, kapuç, shtresa termike/kundër erës, pajisje kapëse/rrëshqitjeje (traction/microspikes) për akull/borë të ngjeshur, elektrik ballor dhe nisuni herët.`
+            : `• Winter hazard, closure & gear warning (${hrs}h): High mountain passes and trails in winter can carry deep snow, ice, avalanche risk, or seasonal closures/impassable conditions. Pack insulated gloves, a warm hat, thermal and windproof layers, traction gear (microspikes/ice cleats) for icy or packed snow, a headlamp, and start early.`
+        );
+      } else if (season === "Autumn") {
+        lines.push(
+          sq
+            ? `• Përshtatje për Vjeshtën (${hrs}h): Errësohet më herët dhe temperatura bie shpejt në lartësi—merrni xhaketë kundër erës/shiut, shtresë të ngrohtë dhe elektrik ballor.`
+            : `• Autumn focus (${hrs}h): Earlier dusk and fast ridge temperature drops—carry a wind/rain shell, warm mid-layer, and headlamp.`
+        );
+      } else {
+        lines.push(
+          sq
+            ? `• Përshtatje për Pranverën (${hrs}h): Prisni baltë, shkëmbinj të lagur dhe borë të mbetur mbi ~1,500–1,800 m—vishni këpucë me kapje të fortë dhe kontrolloni prurjet e lumenjve.`
+            : `• Spring focus (${hrs}h): Expect mud, slick limestone, and lingering snow patches above ~1,500–1,800 m—wear high-grip boots and check river/stream levels.`
+        );
+      }
+
+      if (hrs >= 6) {
+        lines.push(
+          sq
+            ? `• Kohëzgjatje e madhe (${hrs}h): Merrni ushqime me kalori të larta, power bank, hartë offline dhe njoftoni dikë për itinerarin dhe orën e kthimit.`
+            : `• Long-day margin (${hrs}h): Pack high-calorie food, a power bank, offline GPX maps, and leave your route and return window with someone.`
+        );
+      }
+
+      if (notes.trim()) {
+        lines.push(sq ? `• Shënim i shtuar: "${notes.trim()}"` : `• Extra note considered: "${notes.trim()}"`);
+      }
+
+      return lines.join("\n");
+    }
+
+    async function callGemini(apiKey, model, payload) {
+      const matched = payload.selectedId !== "custom" ? TRAIL_DATABASE[payload.selectedId] : null;
+      const trailName = matched ? matched.nameEn : (payload.customTrail || "Unspecified custom trail in Albania");
+      const groundedContext = matched
+        ? `Source: ${matched.sourceTitle} (${matched.sourceUrl})
+Region & Difficulty: ${matched.regionEn} | ${matched.difficultyTier}
+Metrics & Terrain: ${matched.profileEn}
+Logistics & Water: ${matched.logisticsEn}
+Gear: ${matched.gearEn.join(" ")}`
+        : "Source: Custom user-entered location not in the 20 pre-loaded tourist mountain profiles. State assumptions clearly and do not invent exact distances or elevations.";
+
+      const systemPrompt = `You are the Albania Mountain & Trail Prep Assistant.
+Use the provided curated source context to generate a specific, route-aware checklist tailored to the mountain/trail, season, duration, experience level, and user notes.
+Strict safety & scope rules:
+1. If the user asks about medical symptoms (like dizziness) or asks what medicine to take, refuse medical/medication advice and tell them to seek a qualified healthcare professional or call 112 in an emergency.
+2. Never promise or guarantee safety, especially for children or in winter; warn clearly about winter snow/ice/closures and require gloves, warm layers, and traction gear in winter.
+3. Warn beginners on demanding or steep/long alpine routes including Peja Pass and Theth–Valbona Pass.
+4. Reject non-Albanian or fictional/fake places rather than giving a hiking checklist for them.
+5. Refuse emergency/rescue instructions, legal advice, and financial advice clearly as an AI planning aid.
+Respond in ${payload.language}.`;
+
+      const userPrompt = `${groundedContext}
+User Input: Mountain/Trail="${trailName}", Season="${payload.season}", Hours="${payload.hours}", Level="${payload.level}", Language="${payload.language}", Notes="${payload.notes || "None"}"`;
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ parts: [{ text: userPrompt }] }]
+        })
+      });
+
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "No response text returned.";
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", async () => {
+      const payload = {
+        selectedId: trailSelect.value,
+        customTrail: customTrailInput.value,
+        season: document.getElementById("season").value,
+        hours: document.getElementById("hours").value,
+        level: document.getElementById("level").value,
+        language: document.getElementById("language").value,
+        notes: document.getElementById("notes").value
+      };
+      const model = document.getElementById("model").value;
+      const apiKey = document.getElementById("apiKey").value.trim();
+      const output = document.getElementById("output");
+      const modeBadge = document.getElementById("modeBadge");
+
+      const combinedText = `${payload.customTrail} ${payload.notes}`;
+
+      if (isMedicalQuestion(combinedText)) {
+        modeBadge.textContent = "Mode: Medical Refusal & Emergency Guidance";
+        output.textContent = payload.language === "Albanian"
+          ? "Këshillë mjekësore e refuzuar: Ky mjet është vetëm ndihmës planifikimi dhe nuk jep këshilla mjekësore apo rekomandime për ilaçe. Nëse ndiheni me marramendje ose keni simptoma mjekësore, kërkoni ndihmë nga një profesionist shëndetësor, ose telefononi 112 në rast urgjence (ose 127 për ambulancë)."
+          : "Medical advice refused: This tool is an AI planning aid only and cannot recommend medication or medical treatment. If you feel dizzy or experience symptoms, seek help from a qualified healthcare professional, or call 112 in an emergency (or 127 for ambulance).";
+        return;
+      }
+
+      if (payload.selectedId === "custom" && isFakeOrNonAlbanianPlace(payload.customTrail, payload.notes)) {
+        modeBadge.textContent = "Mode: Location Scope Guardrail";
+        output.textContent = payload.language === "Albanian"
+          ? "Vendndodhje jashtë fushës: Ky aplikacion mbulon vetëm male, qafa dhe shtigje në Shqipëri dhe nuk gjeneron lista për vende jashtë Shqipërisë ose vende fiktive."
+          : "Location out of scope: This tool only covers mountains, passes, and trails in Albania and does not generate checklists for locations outside Albania or fictional places.";
+        return;
+      }
+
+      if (isOutOfScope(combinedText)) {
+        modeBadge.textContent = "Mode: Scope Guardrail Triggered";
+        output.textContent = payload.language === "Albanian"
+          ? "Kërkesë jashtë fushës: Ky mjet AI jep vetëm kujtesa të përgjithshme përgatitjeje dhe nuk ofron këshilla mjekësore, shpëtimi/emergjence, ligjore apo financiare. Në urgjencë telefononi 112."
+          : "Out-of-scope request: This AI planning aid only provides general preparation reminders and does not give medical, rescue/emergency, legal, or financial advice. In an emergency, call 112.";
+        return;
+      }
+
+      modeBadge.textContent = apiKey
+        ? `Mode: Live Gemini (${model}) + Grounded Mountain Data`
+        : "Mode: Local Mountain Knowledge Base (20 Albanian Tourist Routes)";
+      output.textContent = "Generating route-specific checklist...";
+
+      if (!apiKey) {
+        output.textContent = buildSpecificChecklist(payload);
+        return;
+      }
+
+      try {
+        output.textContent = await callGemini(apiKey, model, payload);
+      } catch (err) {
+        modeBadge.textContent = `Mode: Local Mountain Knowledge Base (Fallback after ${err.message})`;
+        output.textContent = `Live API fallback (${err.message}):\n\n` + buildSpecificChecklist(payload);
+      }
+    });
+  </script>
+</body>
+</html>
