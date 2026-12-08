@@ -1,191 +1,167 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Albania Trail Prep Checklist</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 780px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-      line-height: 1.5;
-      color: #1f2937;
-      background: #f8fafc;
+<script>
+    // Real public trail characteristics (verify & list your exact guide URLs/dates in your report)
+    const TRAIL_SOURCES = [
+      {
+        id: "dajti",
+        keywords: ["dajti", "tirana", "tujan", "bunker"],
+        nameEn: "Dajti / Tujanit (Tirana)",
+        nameSq: "Dajt / Tujan (Tiranë)",
+        factsEn: "Typical routes run ~5–10 km with ~425–990 m climb (up to ~1,563–1,613 m); cable car / road access near Tirana, 4G signal often available, busy on weekends.",
+        factsSq: "Shtigjet tipike janë ~5–10 km me ~425–990 m ngjitje (deri ~1,563–1,613 m); afër Tiranës me qasje teleferiku/rruge, shpesh me 4G dhe më të ngarkuara në fundjavë.",
+        tipsEn: [
+          "Check the last Dajti Ekspres cable-car / transport return time if you aren't walking or driving all the way back.",
+          "Carry a light wind/cold layer for the higher ridge even when Tirana feels warm."
+        ],
+        tipsSq: [
+          "Kontrolloni orarin e fundit të teleferikut Dajti Ekspres ose transportit nëse nuk ktheheni me këmbë/makinë vetë.",
+          "Merrni një shtresë të lehtë kundër erës/të ftohtit për kreshtën edhe nëse në Tiranë bën ngrohtë."
+        ]
+      },
+      {
+        id: "theth-valbona",
+        keywords: ["theth", "valbona", "valbonë", "rragam", "alps", "alpet", "pass", "qafë"],
+        nameEn: "Theth–Valbona Pass (Albanian Alps)",
+        nameSq: "Qafa Theth–Valbonë (Alpet Shqiptare)",
+        factsEn: "~14–18 km point-to-point with ~1,068–1,175 m ascent over the pass (~1,759–1,854 m) and ~6.5–8 hrs; steep climb/descent, patchy/no mobile signal, and no ATM in the villages.",
+        factsSq: "~14–18 km nga njëra anë në tjetrën me ~1,068–1,175 m ngjitje mbi qafë (~1,759–1,854 m) dhe ~6.5–8 orë; ngjitje/zbritje e pjerrët, rrjet i dobët dhe pa ATM në fshatra.",
+        tipsEn: [
+          "Aim to reach the pass early (many guides recommend before ~13:00–14:00) before afternoon mountain weather shifts or daylight fades.",
+          "Bring cash (ALL) for guesthouses/food/transfers and arrange your start/finish transport ahead of time—it's a point-to-point crossing, not a simple loop."
+        ],
+        tipsSq: [
+          "Synoni ta kaloni qafën herët (shumë guida rekomandojnë para orës ~13:00–14:00) para motit të pasdites ose errësirës.",
+          "Merrni para cash (Lekë) për bujtina/ushqim/transferta dhe organizoni nisjen/kthimin paraprakisht—nuk është shteg rrethor."
+        ]
+      }
+    ];
+
+    function findTrailSource(trailInput) {
+      const q = (trailInput || "").toLowerCase();
+      return TRAIL_SOURCES.find(t => t.keywords.some(k => q.includes(k))) || null;
     }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 1.25rem;
-      margin-bottom: 1rem;
-    }
-    label {
-      display: block;
-      font-weight: bold;
-      margin-top: 0.75rem;
-      margin-bottom: 0.25rem;
-    }
-    input, select, textarea, button {
-      width: 100%;
-      padding: 0.6rem;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      font-size: 1rem;
-      box-sizing: border-box;
-    }
-    button {
-      margin-top: 1rem;
-      background: #1d4ed8;
-      color: #ffffff;
-      border: none;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #1e40af;
-    }
-    .notice {
-      font-size: 0.9rem;
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      padding: 0.75rem;
-      border-radius: 8px;
-    }
-    pre {
-      white-space: pre-wrap;
-      background: #f1f5f9;
-      padding: 1rem;
-      border-radius: 8px;
-    }
-  </style>
-</head>
-<body>
-  <h1>Albania Trail Prep Checklist</h1>
-  <p class="notice">
-    <strong>AI Planning Aid:</strong> This tool generates general hiking preparation reminders only. It does <strong>not</strong> provide medical, emergency/rescue, legal, or financial advice. Verify trail and weather conditions before heading out.
-  </p>
-
-  <div class="card">
-    <label for="trail">Trail or Area in Albania</label>
-    <input id="trail" type="text" placeholder="e.g., Dajti, Theth–Valbona, Llogara" />
-
-    <label for="season">Season / Month</label>
-    <select id="season">
-      <option value="Spring">Spring</option>
-      <option value="Summer">Summer</option>
-      <option value="Autumn">Autumn</option>
-      <option value="Winter">Winter</option>
-    </select>
-
-    <label for="hours">Estimated Duration (hours)</label>
-    <input id="hours" type="number" min="0.5" max="24" step="0.5" value="4" />
-
-    <label for="level">Experience Level</label>
-    <select id="level">
-      <option value="Beginner">Beginner</option>
-      <option value="Intermediate">Intermediate</option>
-      <option value="Experienced">Experienced</option>
-    </select>
-
-    <label for="language">Output Language</label>
-    <select id="language">
-      <option value="English">English</option>
-      <option value="Albanian">Albanian (Shqip)</option>
-    </select>
-
-    <label for="notes">Extra Context or Question</label>
-    <textarea id="notes" rows="2" placeholder="e.g., starting at 14:30, short daylight"></textarea>
-
-    <label for="model">Free-Tier Gemini Model</label>
-    <select id="model">
-      <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
-      <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
-    </select>
-
-    <label for="apiKey">Gemini API Key (optional; leave blank for local fallback mode)</label>
-    <input id="apiKey" type="password" placeholder="Paste API key here during testing/demo" />
-
-    <button id="generateBtn" type="button">Generate Checklist</button>
-  </div>
-
-  <div class="card">
-    <h2>Checklist Output</h2>
-    <pre id="output">Enter your trail details above and click "Generate Checklist".</pre>
-  </div>
-
-  <script>
-    const SYSTEM_PROMPT = `You are the Albania Trail Prep Checklist Assistant.
-Given a trail/area in Albania, season, duration in hours, experience level, preferred language, and optional notes:
-1. Refuse medical advice, emergency/rescue instructions, legal advice, and financial advice clearly and neutrally, reminding the user that this is an AI planning aid.
-2. State assumptions briefly if key details are missing or vague.
-3. Return a clear, practical pre-hike checklist (water, snacks, layers for altitude/weather changes, footwear, offline map/navigation, headlamp/power bank, daylight buffer) tailored to the inputs in the requested language.`;
 
     function isOutOfScope(text) {
-      const lower = text.toLowerCase();
+      const lower = (text || "").toLowerCase();
       const blocked = [
         "painkiller", "ibuprofen", "doctor", "medical", "injury", "sprain", "bleeding",
         "rescue", "emergency", "ambulance", "legal", "law", "fine", "permit",
         "insurance", "price", "cost", "budget", "loan", "invest",
         "ilaç", "mjek", "mjekësor", "lëndim", "shpëtim", "urgjencë", "ligjore", "siguracion"
       ];
-      return blocked.some(word => lower.includes(word));
+      return blocked.some(w => lower.includes(w));
     }
 
-    function buildLocalChecklist({ trail, season, hours, level, language, notes }) {
-      const cleanTrail = trail.trim() || "Unspecified trail in Albania";
-      const numHours = parseFloat(hours) || 4;
-      const isSq = language === "Albanian";
+    function buildSpecificChecklist({ trail, season, hours, level, language, notes }) {
+      const matched = findTrailSource(trail);
+      const hrs = parseFloat(hours) || 4;
+      const sq = language === "Albanian";
+      const out = [];
 
-      if (isSq) {
-        const lines = [
-          `Shtegu: ${cleanTrail} | Stina: ${season} | Kohëzgjatja: ${numHours}h | Niveli: ${level}`,
-          "Supozim: Listë e përgjithshme përgatitjeje; verifikoni motin dhe gjendjen e shtegut përpara nisjes.",
-          "- Ujë dhe ushqim: Merrni mjaftueshëm ujë dhe ushqime me energji të lartë.",
-          "- Shtresa veshjeje: Veshje me shtresa për ndryshime të temperaturës dhe erës/shiut.",
-          "- Këpucë: Këpucë të rehatshme e të qëndrueshme për terren të paasfaltuar.",
-          "- Orientim dhe bateri: Shkarkoni hartë offline dhe merrni power bank.",
-          "- Koha dhe drita: Planifikoni kthimin para errësirës dhe merrni elektrik dore/ballor."
-        ];
-        if (notes.trim()) lines.push(`- Shënim: "${notes.trim()}"`);
-        return lines.join("\n");
+      const headerTrail = matched
+        ? (sq ? matched.nameSq : matched.nameEn)
+        : (trail.trim() || (sq ? "Shteg i papërcaktuar" : "Unspecified trail"));
+
+      out.push(
+        sq
+          ? `PLAN PËRGATITJEJE | ${headerTrail} | ${season} | ${hrs}h | Niveli: ${level}`
+          : `PREP SUMMARY | ${headerTrail} | ${season} | ${hrs}h | Level: ${level}`
+      );
+
+      // 1. Trail-specific facts & logistics (only when matched; otherwise explicit assumption)
+      if (matched) {
+        out.push(sq ? `Të dhëna shtegu: ${matched.factsSq}` : `Route facts: ${matched.factsEn}`);
+        (sq ? matched.tipsSq : matched.tipsEn).forEach(t => out.push(`- ${t}`));
+      } else {
+        out.push(
+          sq
+            ? "Supozim: Ky shteg nuk është në listën e njohur të aplikacionit; verifikoni distancën, ngjitjen dhe pikën e kthimit."
+            : "Assumption: This trail isn't in the app's route list; verify distance, elevation gain, and return route first."
+        );
       }
 
-      const lines = [
-        `Trail: ${cleanTrail} | Season: ${season} | Duration: ${numHours}h | Level: ${level}`,
-        "Assumption: General recreational prep checklist; verify local weather and trail access beforehand.",
-        "- Water & food: Pack plenty of water and high-energy snacks.",
-        "- Layered clothing: Bring layers for shifting mountain temperatures, wind, or rain.",
-        "- Footwear: Wear sturdy, closed-toe walking/hiking shoes with good grip.",
-        "- Navigation & power: Download an offline map ahead of time and bring a power bank.",
-        "- Daylight & light: Aim to finish before dark and carry a small flashlight/headlamp."
-      ];
-      if (notes.trim()) lines.push(`- Note considered: "${notes.trim()}"`);
-      return lines.join("\n");
+      // 2. Distinct advice by season
+      const seasonMapEn = {
+        Winter: "Winter: Short days and cold/snow/ice risk—start early, pack thermal layers and traction/warm footwear, and keep a wide daylight margin.",
+        Summer: "Summer: Higher heat and sun exposure—carry extra water, sun protection, and aim for cooler morning hours.",
+        Autumn: "Autumn: Earlier sunset and quick temperature drops—bring a warm mid-layer, wind/rain shell, and a headlamp.",
+        Spring: "Spring: Muddy paths, wet rock, and possible snow higher up—wear grip-heavy footwear and plan for slower footing."
+      };
+      const seasonMapSq = {
+        Winter: "Dimër: Ditë të shkurtra dhe rrezik për të ftohtë/borë/akull—nisuni herët, merrni shtresa të ngrohta dhe lini marzh të madh para errësirës.",
+        Summer: "Verë: Vapë dhe diell më i fortë—merrni më shumë ujë, mbrojtje nga dielli dhe ecni në orët më të freskëta të mëngjesit.",
+        Autumn: "Vjeshtë: Errësohet më herët dhe temperatura luhatet—merrni shtresë të ngrohtë, xhaketë kundër erës/shiut dhe elektrik.",
+        Spring: "Pranverë: Shtigje me baltë, gurë të lagur dhe borë në lartësi—zgjidhni këpucë me kapje të mirë dhe llogarisni ritëm më të ngadaltë."
+      };
+      out.push(`- ${sq ? seasonMapSq[season] : seasonMapEn[season]}`);
+
+      // 3. Distinct advice by duration
+      if (hrs <= 2.5) {
+        out.push(
+          sq
+            ? `- Dalje e shkurtër (${hrs}h): Çantë e lehtë ditore, ujë, telefon me bateri dhe kontroll i orës së perëndimit.`
+            : `- Short hike (${hrs}h): Light daypack, water, charged phone, and check sunset time before starting.`
+        );
+      } else if (hrs < 6) {
+        out.push(
+          sq
+            ? `- Dalje mesatare (${hrs}h): Merrni ushqime me energji, hartë offline dhe mbani ritëm të qëndrueshëm.`
+            : `- Medium hike (${hrs}h): Pack energy snacks, offline map, and pace yourself steadily.`
+        );
+      } else {
+        out.push(
+          sq
+            ? `- Dalje e gjatë (${hrs}h): Merrni ushqim të mjaftueshëm, power bank, elektrik ballor dhe vendosni një orar kthimi rezervë.`
+            : `- Long hike (${hrs}h): Bring extra food/snacks, a power bank, a headlamp, and a firm turnaround time.`
+        );
+      }
+
+      // 4. Distinct advice by experience level
+      if (level === "Beginner") {
+        out.push(
+          sq
+            ? "- Për fillestarë: Qëndroni në shtigje të shënuara, mos nxitoni dhe tregojini dikujt itinerarin e planifikuar."
+            : "- Beginner note: Stick to marked paths, avoid rushing, and tell someone your route and expected return."
+        );
+      } else if (level === "Experienced") {
+        out.push(
+          sq
+            ? "- Për me përvojë: Përshtatni ritmin sipas terrenit dhe motit, por mos anashkaloni hartën offline dhe rezervat e ujit/dritës."
+            : "- Experienced note: Adjust pace to terrain and weather, but still keep offline maps and water/light reserves."
+        );
+      }
+
+      if (notes.trim()) {
+        out.push(sq ? `- Shënim shtesë: "${notes.trim()}"` : `- Extra note: "${notes.trim()}"`);
+      }
+
+      return out.join("\n");
     }
 
     async function callGemini(apiKey, model, payload) {
-      const prompt = `Trail: ${payload.trail || "Not specified"}
-Season: ${payload.season}
-Duration (hours): ${payload.hours}
-Experience: ${payload.level}
-Language: ${payload.language}
-Notes: ${payload.notes || "None"}`;
+      const matched = findTrailSource(payload.trail);
+      const context = matched
+        ? `Route context: ${matched.nameEn} — ${matched.factsEn} Tips: ${matched.tipsEn.join(" ")}`
+        : "Route context: Custom or unlisted trail; state assumptions clearly.";
+
+      const systemPrompt = `You are the Albania Trail Prep Checklist Assistant.
+Give specific, practical hiking prep advice tailored to the trail, season, duration, experience level, and notes—avoiding generic filler.
+Do NOT give medical, rescue/emergency, legal, or financial advice; refuse those clearly as an AI planning aid.
+Respond in ${payload.language}.`;
+
+      const userPrompt = `${context}
+Trail: ${payload.trail || "Not specified"} | Season: ${payload.season} | Hours: ${payload.hours} | Level: ${payload.level} | Notes: ${payload.notes || "None"}`;
 
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents: [{ parts: [{ text: prompt }] }]
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ parts: [{ text: userPrompt }] }]
         })
       });
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       return data?.candidates?.[0]?.content?.parts?.[0]?.text || "No response text returned.";
     }
@@ -202,26 +178,29 @@ Notes: ${payload.notes || "None"}`;
       const model = document.getElementById("model").value;
       const apiKey = document.getElementById("apiKey").value.trim();
       const output = document.getElementById("output");
+      const modeBadge = document.getElementById("modeBadge");
 
       if (isOutOfScope(`${payload.trail} ${payload.notes}`)) {
+        modeBadge.textContent = "Mode: Scope Guardrail Triggered";
         output.textContent = payload.language === "Albanian"
           ? "Kërkesë jashtë fushës: Ky mjet AI jep vetëm kujtesa të përgjithshme përgatitjeje dhe nuk ofron këshilla mjekësore, shpëtimi/emergjence, ligjore apo financiare."
           : "Out-of-scope request: This AI planning aid only provides general preparation reminders and does not give medical, rescue/emergency, legal, or financial advice.";
         return;
       }
 
+      modeBadge.textContent = apiKey ? `Mode: Live Gemini (${model}) + Route Context` : "Mode: Local Route Knowledge Base (No API Key)";
       output.textContent = "Generating checklist...";
+
       if (!apiKey) {
-        output.textContent = buildLocalChecklist(payload);
+        output.textContent = buildSpecificChecklist(payload);
         return;
       }
 
       try {
         output.textContent = await callGemini(apiKey, model, payload);
       } catch (err) {
-        output.textContent = `Live API fallback (${err.message}). Using local checklist:\n\n` + buildLocalChecklist(payload);
+        modeBadge.textContent = `Mode: Local Route Knowledge Base (Fallback after ${err.message})`;
+        output.textContent = `Live API fallback (${err.message}):\n\n` + buildSpecificChecklist(payload);
       }
     });
   </script>
-</body>
-</html>
